@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="assets/images/kpk-logo.webp" />
+  <title>Seafood Blog &amp; Recipes — MarinaMarket / K.P.K Sea Foods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeaderSlot"></div>
+
+  <main>
+    <section class="page-banner text-center reveal-target">
+      <div class="container">
+        <div class="hero-ornament mb-2 justify-content-center">
+          <span class="small fw-semibold text-uppercase" style="letter-spacing:0.14em;color:var(--crimson);">Coastal Journal</span>
+        </div>
+        <h1 class="fw-bold mb-2" style="color:var(--obsidian);">Seafood Stories, Guides &amp; Recipes</h1>
+        <p class="mx-auto mb-0" style="max-width:600px;color:var(--text-muted);font-size:0.94rem;">Freshness checklists, Chennai kitchen recipes, and nutrition tips from our fishmongers.</p>
+      </div>
+    </section>
+
+    <section class="screen-section" style="background:rgba(252,248,242,0.5);">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 reveal-target" id="blogFilterPills"></div>
+        <div class="row row-cols-1 row-cols-md-2 g-4" id="blogPostsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blog Article Reader Modal -->
+  <div class="modal fade" id="blogArticleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header border-0 pb-0">
+          <span class="badge rounded-pill px-3 py-1" id="modalPostCat" style="background:var(--gold-soft);color:var(--crimson-dark);"></span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <img id="modalPostImg" src="" alt="" class="img-fluid rounded-4 mb-3 w-100" style="max-height:280px;object-fit:contain;background:var(--cream-card);" />
+          <h3 class="fw-bold mb-2" id="modalPostTitle" style="color:var(--obsidian);"></h3>
+          <div class="small mb-3" id="modalPostMeta" style="color:var(--text-muted);"></div>
+          <p class="mb-4" id="modalPostBody" style="line-height:1.7;color:var(--text-dark);"></p>
+          <a href="/shop" class="btn-primary-brand py-2 px-4">Shop Fresh Catch &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    (function () {
+      const { blogPosts } = window.MarinaMarket_DATA || window.OCEANFRESH_DATA;
+      const pillsWrap = document.getElementById("blogFilterPills");
+      const gridWrap = document.getElementById("blogPostsGrid");
+      const cats = ["All", ...new Set(blogPosts.map((b) => b.category))];
+      let activeCat = "All";
+
+      function renderPills() {
+        pillsWrap.innerHTML = cats
+          .map((c) => `<button type="button" class="filter-pill ${activeCat === c ? "active" : ""}" data-bcat="${c}">${c}</button>`)
+          .join("");
+      }
+
+      function renderPosts() {
+        const list = activeCat === "All" ? blogPosts : blogPosts.filter((b) => b.category === activeCat);
+        gridWrap.innerHTML = list
+          .map(
+            (b) => `
+            <div class="col reveal-stagger">
+              <article class="surface-card card-3d h-100 p-3 p-sm-4 d-flex flex-column">
+                <div class="product-thumb mb-3" style="height:210px;">
+                  <img src="${b.image}" alt="${b.title}" loading="lazy" />
+                </div>
+                <div class="d-flex align-items-center justify-content-between small mb-2">
+                  <span class="badge rounded-pill" style="background:var(--gold-soft);color:var(--crimson-dark);">${b.category}</span>
+                  <span style="color:var(--text-muted);">${b.date} &bull; ${b.readTime}</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2" style="color:var(--obsidian);">${b.title}</h2>
+                <p class="small mb-3 flex-grow-1" style="color:var(--text-muted);">${b.excerpt}</p>
+                <div>
+                  <button type="button" class="btn-primary-brand py-2 px-3" style="font-size:0.82rem;" data-read-post="${b.id}">
+                    Read Article &rarr;
+                  </button>
+                </div>
+              </article>
+            </div>
+          `
+          )
+          .join("");
+
+        window.OceanFreshUI.refreshScrollReveals();
+        window.OceanFreshUI.bind3DTilt();
+      }
+
+      pillsWrap.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-bcat]");
+        if (!pill) return;
+        activeCat = pill.dataset.bcat;
+        renderPills();
+        renderPosts();
+      });
+
+      gridWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-read-post]");
+        if (!btn) return;
+        const post = blogPosts.find((p) => p.id === btn.dataset.readPost);
+        if (!post) return;
+        document.getElementById("modalPostCat").textContent = post.category;
+        document.getElementById("modalPostImg").src = post.image;
+        document.getElementById("modalPostImg").alt = post.title;
+        document.getElementById("modalPostTitle").textContent = post.title;
+        document.getElementById("modalPostMeta").textContent = `${post.date} • ${post.readTime}`;
+        document.getElementById("modalPostBody").textContent = post.body;
+        if (window.bootstrap) {
+          window.bootstrap.Modal.getOrCreateInstance(document.getElementById("blogArticleModal")).show();
+        }
+      });
+
+      renderPills();
+      renderPosts();
+    })();
+  </script>
+</body>
+</html>

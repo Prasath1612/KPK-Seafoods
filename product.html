@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="assets/images/kpk-logo.webp" />
+  <title>Seafood Details — MarinaMarket Fish Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeaderSlot"></div>
+
+  <main>
+    <!-- Top Breadcrumb Bar -->
+    <section class="page-banner py-3">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-0 small fw-semibold" id="productBreadcrumb">
+              <li class="breadcrumb-item"><a href="/home" style="color:var(--crimson);">Home</a></li>
+              <li class="breadcrumb-item"><a href="/shop" style="color:var(--crimson);">Shop</a></li>
+              <li class="breadcrumb-item active" aria-current="page" id="breadItemName">Seafood Detail</li>
+            </ol>
+          </nav>
+          <a href="/shop" class="filter-pill text-decoration-none py-1 px-3">&larr; Back to Shop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Item Details + Quantity & Cart Section -->
+    <section class="screen-section pt-4 pb-4">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Left: 3D Seafood Stage & Quick Nutrition -->
+          <div class="col-12 col-lg-5 reveal-target">
+            <div class="detail-stage-card card-3d p-4 position-relative text-center">
+              <span class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 fw-bold" id="detailBadgePill" style="background:linear-gradient(135deg,var(--crimson),var(--crimson-dark));color:var(--gold-bright);">Best Seller</span>
+              <button type="button" class="wishlist-btn" id="detailWishlistBtn" aria-label="Save to favourites">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+
+              <div class="py-3">
+                <img src="assets/images/fish-king.webp" alt="Seafood image" id="detailMainImg" class="detail-main-img mx-auto d-block" />
+                <video id="detailMainVideo" controls playsinline class="w-100 rounded-4 d-none mx-auto" style="max-height:360px;background:#0b0e12;"></video>
+              </div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 pb-2" id="detailMediaGallery"></div>
+
+              <div class="row g-2 mt-2 pt-3 border-top" id="detailNutritionRow" style="border-color:rgba(212,164,72,0.35)!important;">
+                <div class="col-4">
+                  <div class="p-2 rounded-3 bg-white border">
+                    <div class="small" style="color:var(--text-muted);font-size:0.7rem;">Protein / 100g</div>
+                    <strong id="nutriProtein" style="color:var(--crimson-dark);font-size:0.9rem;">21.4g</strong>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-2 rounded-3 bg-white border">
+                    <div class="small" style="color:var(--text-muted);font-size:0.7rem;">Omega-3</div>
+                    <strong id="nutriOmega" style="color:var(--crimson-dark);font-size:0.9rem;">1.4g</strong>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-2 rounded-3 bg-white border">
+                    <div class="small" style="color:var(--text-muted);font-size:0.7rem;">Calories</div>
+                    <strong id="nutriCalories" style="color:var(--crimson-dark);font-size:0.9rem;">134 kcal</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Full Product Specs + Cut Options + Quantity & Cart Box -->
+          <div class="col-12 col-lg-7 reveal-target">
+            <div class="surface-card p-3 p-md-4">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                <span class="fw-bold text-uppercase" id="detailLocalName" style="color:var(--crimson);letter-spacing:0.08em;font-size:0.76rem;">Seer Fish</span>
+                <span class="badge rounded-pill" style="background:#dcfce7;color:#166534;font-size:0.72rem;">&#10003; Fresh In Stock &bull; 90-Min Express</span>
+              </div>
+
+              <h1 class="h2 fw-bold mb-2" id="detailTitle" style="color:var(--obsidian);">King Fish</h1>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <span class="d-inline-flex align-items-center gap-1 fw-semibold small" style="color:var(--obsidian);">
+                  <span id="detailStarsRow" style="color:var(--gold);letter-spacing:1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span id="detailRatingText">4.8 (12k Reviews)</span>
+                </span>
+                <span class="small" style="color:var(--text-muted);" id="detailWeightText">Gross 1000g &bull; Net ~720g</span>
+              </div>
+
+              <div class="d-flex align-items-baseline gap-2 mb-3 pb-3 border-bottom" style="border-color:var(--border-light)!important;">
+                <span class="display-6 fw-bold" id="detailUnitPrice" style="color:var(--crimson-dark);font-family:'Playfair Display',serif;">₹299</span>
+                <span class="fw-semibold" id="detailUnitLabel" style="color:var(--text-muted);">/ kg</span>
+                <span class="ms-auto small fw-semibold" style="color:var(--crimson);">Zero Chemicals &bull; RO Washed</span>
+              </div>
+
+              <p class="mb-2" id="detailShortDesc" style="color:var(--obsidian);font-weight:500;font-size:0.96rem;"></p>
+              <p class="mb-3 small" id="detailFullStory" style="color:var(--text-muted);line-height:1.6;"></p>
+
+              <!-- Preferred Cut / Prep Style Dropdown -->
+              <div class="mb-3">
+                <label for="cutSelectDropdown" class="small fw-bold d-block mb-2" style="color:var(--obsidian);">
+                  Choose Cut / Preparation Style: <span id="selectedCutLabel" style="color:var(--crimson);"></span>
+                </label>
+                <select id="cutSelectDropdown" class="form-select rounded-pill px-3 fw-semibold" style="max-width:300px;border-color:#dfd0b6;background:#fcfaf6;font-size:0.88rem;">
+                  <option value="Cleaned & Ready">Cleaned &amp; Ready</option>
+                  <option value="Raw / Semi-Cleaned">Raw / Semi-Cleaned</option>
+                </select>
+              </div>
+
+              <!-- Quantity Selector & Cart Action Box -->
+              <div class="p-3 rounded-4 border mb-3" style="background:var(--cream-card);border-color:rgba(212,164,72,0.48)!important;">
+                <div class="row g-3 align-items-center">
+                  <div class="col-12 col-sm-6">
+                    <label for="detailQtyInput" class="small fw-bold d-block mb-2" style="color:var(--obsidian);">Select Quantity (<span id="qtyUnitText">kg</span>)</label>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <div class="qty-stepper-wrap">
+                        <button type="button" class="qty-stepper-btn" id="qtyDecBtn" aria-label="Decrease quantity">&minus;</button>
+                        <input type="text" inputmode="numeric" id="detailQtyInput" class="qty-stepper-input" value="1" maxlength="2" aria-label="Quantity" />
+                        <button type="button" class="qty-stepper-btn" id="qtyIncBtn" aria-label="Increase quantity">+</button>
+                      </div>
+                      <div class="d-flex gap-1" id="qtyPresetWrap">
+                        <button type="button" class="qty-preset-btn active" data-qty-preset="1">1</button>
+                        <button type="button" class="qty-preset-btn" data-qty-preset="2">2</button>
+                        <button type="button" class="qty-preset-btn" data-qty-preset="3">3</button>
+                        <button type="button" class="qty-preset-btn" data-qty-preset="5">5</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-sm-6 text-sm-end">
+                    <div class="small" style="color:var(--text-muted);">Order Subtotal (<span id="calcQtyText">1 kg</span>)</div>
+                    <div class="h3 fw-bold mb-0" id="calcSubtotalText" style="color:var(--crimson-dark);font-family:'Playfair Display',serif;">₹299</div>
+                    <small id="calcDeliveryHint" style="color:#15803d;font-weight:600;font-size:0.74rem;"></small>
+                  </div>
+                </div>
+
+                <div class="row g-2 mt-3">
+                  <div class="col-12 col-sm-7">
+                    <button type="button" class="btn-primary-brand w-100 justify-content-center py-2" id="detailAddToCartBtn" style="height:46px;font-size:0.94rem;">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                      <span id="detailAddBtnLabel">Add 1 kg to Cart — ₹299</span>
+                    </button>
+                  </div>
+                  <div class="col-12 col-sm-5">
+                    <button type="button" class="btn btn-dark rounded-pill w-100 fw-semibold" id="detailBuyNowBtn" style="height:46px;font-size:0.9rem;">
+                      Proceed to Pay &rarr;
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-2 pt-2 border-top d-none" id="inCartStatusRow" style="border-color:rgba(212,164,72,0.3)!important;">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <small class="fw-semibold" style="color:#15803d;">&#10003; Currently in Cart: <span id="inCartQtyCount">0</span> (<span id="inCartSubtotalNow">₹0</span>)</small>
+                    <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-decoration-none" id="openCartFromDetailBtn" style="color:var(--crimson);font-size:0.8rem;">Open Cart &amp; Edit &rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Specifications Grid -->
+    <section class="screen-section pt-2 pb-4">
+      <div class="container">
+        <div class="row g-3 reveal-target">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="spec-info-card p-3 h-100">
+              <div class="small fw-bold text-uppercase mb-1" style="color:var(--crimson);font-size:0.72rem;">Harbour Origin</div>
+              <p class="small mb-0 fw-medium" id="specOrigin" style="color:var(--obsidian);"></p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="spec-info-card p-3 h-100">
+              <div class="small fw-bold text-uppercase mb-1" style="color:var(--crimson);font-size:0.72rem;">Hygienic Preparation</div>
+              <p class="small mb-0 fw-medium" id="specPrep" style="color:var(--obsidian);"></p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="spec-info-card p-3 h-100">
+              <div class="small fw-bold text-uppercase mb-1" style="color:var(--crimson);font-size:0.72rem;">Best Cooking Styles</div>
+              <div class="d-flex flex-wrap gap-1 mt-1" id="specCookingWrap"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="spec-info-card p-3 h-100">
+              <div class="small fw-bold text-uppercase mb-1" style="color:var(--crimson);font-size:0.72rem;">Chilled Storage &amp; Shelf Life</div>
+              <p class="small mb-0 fw-medium" id="specStorage" style="color:var(--obsidian);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Fresh Catch Picks -->
+    <section class="screen-section pt-2 pb-5">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between mb-3 reveal-target">
+          <h2 class="h4 fw-bold mb-0" style="color:var(--obsidian);">More Boat-Fresh Catch</h2>
+          <a href="/shop" class="fw-semibold small text-decoration-none" style="color:var(--crimson);">View Full Market &rarr;</a>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" id="relatedProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    (function () {
+      const { products, categories } = window.MarinaMarket_DATA || window.OCEANFRESH_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const reqId = params.get("id");
+      const product = products.find((p) => p.id === reqId) || products[0];
+      if (!product) return;
+
+      document.title = `${product.name} — Details & Ordering | MarinaMarket`;
+
+      const catObj = categories.find((c) => c.id === product.category);
+      document.getElementById("breadItemName").textContent = product.name;
+      document.getElementById("detailBadgePill").textContent = product.badge || "Fresh Catch";
+
+      const mainImgEl = document.getElementById("detailMainImg");
+      const mainVideoEl = document.getElementById("detailMainVideo");
+      const mediaGalleryEl = document.getElementById("detailMediaGallery");
+      const productImages = (Array.isArray(product.images) && product.images.length) ? product.images.slice(0, 3) : [product.image];
+
+      mainImgEl.src = productImages[0] || product.image;
+      mainImgEl.alt = product.name;
+      document.getElementById("detailLocalName").textContent = `${product.localName || "Coastal Catch"}${catObj ? " • " + catObj.name : ""}`;
+      document.getElementById("detailTitle").textContent = product.name;
+
+      const starCount = Math.min(5, Math.max(1, Math.round(Number(product.rating) || 5)));
+      document.getElementById("detailStarsRow").innerHTML = "&#9733;".repeat(starCount) + "&#9734;".repeat(5 - starCount);
+      document.getElementById("detailRatingText").textContent = `${product.rating} (${product.reviews || "Verified"} Reviews)`;
+      document.getElementById("detailWeightText").textContent = product.netWeight || "Gross 1000g • Cleaned on Ice";
+      document.getElementById("detailUnitPrice").textContent = `₹${product.price}`;
+      document.getElementById("detailUnitLabel").textContent = `/ ${product.unit}`;
+      document.getElementById("detailShortDesc").textContent = product.description || "";
+      document.getElementById("detailFullStory").textContent = product.story || "";
+
+      const nut = product.nutrition || { protein: "20g", omega3: "1.0g", calories: "120 kcal" };
+      document.getElementById("nutriProtein").textContent = nut.protein;
+      document.getElementById("nutriOmega").textContent = nut.omega3;
+      document.getElementById("nutriCalories").textContent = nut.calories;
+
+      document.getElementById("specOrigin").textContent = product.origin || "Chennai Harbour Morning Catch";
+      document.getElementById("specPrep").textContent = product.prepNote || "RO water rinsed and vacuum-packed on ice.";
+      document.getElementById("specStorage").textContent = product.shelfLife || "Keep chilled 0–4°C • Best within 48 hrs.";
+
+      const cookWrap = document.getElementById("specCookingWrap");
+      (product.cookingBest || ["Fry", "Curry", "Grill"]).forEach((dish) => {
+        const badge = document.createElement("span");
+        badge.className = "badge rounded-pill";
+        badge.style.background = "var(--cream-card)";
+        badge.style.color = "var(--obsidian)";
+        badge.style.border = "1px solid var(--border-light)";
+        badge.textContent = dish;
+        cookWrap.appendChild(badge);
+      });
+
+      const wishBtn = document.getElementById("detailWishlistBtn");
+      wishBtn.dataset.wishlistId = product.id;
+      const syncWishlistState = () => {
+        const wBtn = document.getElementById("detailWishlistBtn");
+        if (!wBtn) return;
+        wBtn.classList.toggle("active", window.OceanFreshUI.loadWishlist().includes(product.id));
+      };
+      syncWishlistState();
+      document.addEventListener("oceanfresh:wishlist-updated", syncWishlistState);
+
+      const cutSelect = document.getElementById("cutSelectDropdown");
+      const selectedCutLabel = document.getElementById("selectedCutLabel");
+      const cuts = (Array.isArray(product.cuts) && product.cuts.length) ? product.cuts : ["Cleaned & Ready", "Raw / Semi-Cleaned"];
+      cutSelect.innerHTML = cuts
+        .map((c) => `<option value="${c}">${c}</option>`)
+        .join("");
+      let selectedCut = cuts[0];
+      selectedCutLabel.textContent = selectedCut;
+      cutSelect.addEventListener("change", () => {
+        selectedCut = cutSelect.value;
+        selectedCutLabel.textContent = selectedCut;
+      });
+
+      function setupMediaGallery() {
+        const items = productImages.map((src, i) => ({ type: "image", src, label: `${product.name} view ${i + 1}` }));
+        const renderMediaThumbs = (resolvedVideoUrl) => {
+          if (resolvedVideoUrl) {
+            items.push({ type: "video", src: resolvedVideoUrl, label: "Product video" });
+          }
+          if (items.length <= 1) {
+            mediaGalleryEl.innerHTML = "";
+            return;
+          }
+          mediaGalleryEl.innerHTML = items
+            .map((m, idx) =>
+              m.type === "video"
+                ? `<button type="button" class="detail-thumb-btn" data-media-idx="${idx}" aria-label="Play product video" style="background:var(--obsidian);color:var(--gold-bright);font-size:0.72rem;font-weight:700;">&#9654; Video</button>`
+                : `<button type="button" class="detail-thumb-btn ${idx === 0 ? "active" : ""}" data-media-idx="${idx}" aria-label="${m.label}"><img src="${m.src}" alt="${m.label}" /></button>`
+            )
+            .join("");
+
+          mediaGalleryEl.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-media-idx]");
+            if (!btn) return;
+            const item = items[Number(btn.dataset.mediaIdx)];
+            if (!item) return;
+            mediaGalleryEl.querySelectorAll(".detail-thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (item.type === "video") {
+              mainImgEl.classList.add("d-none");
+              mainVideoEl.src = item.src;
+              mainVideoEl.classList.remove("d-none");
+              mainVideoEl.play().catch(() => {});
+            } else {
+              mainVideoEl.pause();
+              mainVideoEl.classList.add("d-none");
+              mainImgEl.src = item.src;
+              mainImgEl.classList.remove("d-none");
+            }
+          });
+        };
+
+        if (product.video && window.KPKMediaStore) {
+          window.KPKMediaStore.resolveUrl(product.video).then((url) => renderMediaThumbs(url));
+        } else {
+          renderMediaThumbs("");
+        }
+      }
+      setupMediaGallery();
+
+      const qtyInput = document.getElementById("detailQtyInput");
+      const qtyDecBtn = document.getElementById("qtyDecBtn");
+      const qtyIncBtn = document.getElementById("qtyIncBtn");
+      const qtyUnitText = document.getElementById("qtyUnitText");
+      const calcQtyText = document.getElementById("calcQtyText");
+      const calcSubtotalText = document.getElementById("calcSubtotalText");
+      const calcDeliveryHint = document.getElementById("calcDeliveryHint");
+      const detailAddBtnLabel = document.getElementById("detailAddBtnLabel");
+      const presetWrap = document.getElementById("qtyPresetWrap");
+
+      qtyUnitText.textContent = product.unit;
+
+      function getSafeQty() {
+        const cleaned = String(qtyInput.value || "").replace(/\D+/g, "");
+        const raw = Math.floor(Number(cleaned) || 1);
+        return Math.min(25, Math.max(1, raw));
+      }
+
+      function syncQtyUI() {
+        const qty = getSafeQty();
+        qtyInput.value = qty;
+        const subtotal = qty * product.price;
+        calcQtyText.textContent = `${qty} ${product.unit}`;
+        calcSubtotalText.textContent = `₹${subtotal}`;
+        detailAddBtnLabel.textContent = `Add ${qty} ${product.unit} to Cart — ₹${subtotal}`;
+        calcDeliveryHint.textContent =
+          subtotal >= 499
+            ? "✓ Qualifies for FREE Home Delivery!"
+            : `Add ₹${499 - subtotal} more for FREE Delivery`;
+        calcDeliveryHint.style.color = subtotal >= 499 ? "#15803d" : "var(--crimson)";
+
+        presetWrap.querySelectorAll("[data-qty-preset]").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.qtyPreset) === qty);
+        });
+      }
+
+      qtyDecBtn.addEventListener("click", () => {
+        qtyInput.value = Math.max(1, getSafeQty() - 1);
+        syncQtyUI();
+      });
+      qtyIncBtn.addEventListener("click", () => {
+        qtyInput.value = Math.min(25, getSafeQty() + 1);
+        syncQtyUI();
+      });
+      qtyInput.addEventListener("input", syncQtyUI);
+      presetWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qty-preset]");
+        if (!btn) return;
+        qtyInput.value = Number(btn.dataset.qtyPreset);
+        syncQtyUI();
+      });
+      syncQtyUI();
+
+      function syncInCartBanner() {
+        const row = document.getElementById("inCartStatusRow");
+        if (!row) return;
+        const qtySpan = document.getElementById("inCartQtyCount");
+        const subSpan = document.getElementById("inCartSubtotalNow");
+        const cart = window.OceanFreshUI.loadCart();
+        const found = cart.find((i) => i.id === product.id);
+        if (found && found.qty > 0) {
+          row.classList.remove("d-none");
+          qtySpan.textContent = `${found.qty} ${product.unit}`;
+          subSpan.textContent = `₹${found.qty * product.price}`;
+        } else {
+          row.classList.add("d-none");
+        }
+      }
+      syncInCartBanner();
+      document.addEventListener("oceanfresh:cart-updated", syncInCartBanner);
+
+      const addBtn = document.getElementById("detailAddToCartBtn");
+      addBtn.addEventListener("click", () => {
+        const qty = getSafeQty();
+        window.OceanFreshUI.addToCart(product.id, addBtn, qty);
+        syncInCartBanner();
+      });
+
+      document.getElementById("detailBuyNowBtn").addEventListener("click", () => {
+        const qty = getSafeQty();
+        window.OceanFreshUI.addToCart(product.id, null, qty);
+        window.OceanFreshUI.navigateTo("/checkout");
+      });
+
+      const openCartFromDetail = document.getElementById("openCartFromDetailBtn");
+      if (openCartFromDetail) {
+        openCartFromDetail.addEventListener("click", () => {
+          const desktopCartBtn = document.getElementById("openCartBtnDesktop");
+          const mobileCartBtn = document.getElementById("openCartBtnBottom");
+          const btn = desktopCartBtn && desktopCartBtn.offsetParent !== null ? desktopCartBtn : mobileCartBtn;
+          if (btn) btn.click();
+        });
+      }
+
+      const relatedGrid = document.getElementById("relatedProductsGrid");
+      if (relatedGrid) {
+        const related = products.filter((p) => p.id !== product.id).slice(0, 4);
+        relatedGrid.innerHTML = related.map((p) => window.OceanFreshUI.buildProductCardHtml(p, "reveal-stagger")).join("");
+      }
+
+      window.OceanFreshUI.refreshScrollReveals();
+      window.OceanFreshUI.bind3DTilt();
+    })();
+  </script>
+</body>
+</html>

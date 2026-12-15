@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="assets/images/kpk-logo.webp" />
+  <title>Shop Fresh Seafood — MarinaMarket Fish Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeaderSlot"></div>
+
+  <main>
+    <section class="page-banner text-center reveal-target">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="color:var(--obsidian);">Fresh Catch Market</h1>
+        <p class="mx-auto mb-0" style="max-width:600px;color:var(--text-muted);font-size:0.94rem;">Handpicked ocean and river seafood cleaned hygienically, packed on ice, and delivered fast to your kitchen.</p>
+      </div>
+    </section>
+
+    <section class="screen-section" style="background:rgba(252,248,242,0.5);">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 reveal-target">
+          <div class="d-flex flex-wrap gap-2" id="categoryFilterPills"></div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <input type="text" id="shopSearchInput" class="form-control form-control-sm rounded-pill px-3" style="width:190px;height:38px;" placeholder="Filter by fish name..." />
+            <select id="shopSortSelect" class="form-select form-select-sm rounded-pill px-3" style="width:185px;height:38px;" aria-label="Sort products">
+              <option value="popular">Sort: Most Popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="small mb-3" style="color:var(--text-muted);" id="shopResultsCount"></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4" id="shopProductsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    (function () {
+      const { categories, products } = window.MarinaMarket_DATA || window.OCEANFRESH_DATA;
+      const params = new URLSearchParams(window.location.search);
+
+      let activeCategory = params.get("category") || "all";
+      let activeVariety = params.get("variety") || "all";
+      let searchTerm = "";
+      let sortMode = params.get("sort") || "popular";
+
+      const pillsWrap = document.getElementById("categoryFilterPills");
+      const gridWrap = document.getElementById("shopProductsGrid");
+      const countEl = document.getElementById("shopResultsCount");
+      const searchInput = document.getElementById("shopSearchInput");
+      const sortSelect = document.getElementById("shopSortSelect");
+
+      sortSelect.value = sortMode;
+      const allCats = [{ id: "all", name: "All Catch" }, ...categories];
+
+      function renderPills() {
+        pillsWrap.innerHTML = allCats
+          .map(
+            (c) => `
+            <button type="button" class="filter-pill ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">
+              ${c.name}
+            </button>
+          `
+          )
+          .join("");
+      }
+
+      function renderProducts() {
+        let filtered = products.filter((p) => {
+          const catMatch = activeCategory === "all" || p.category === activeCategory;
+          const varMatch = activeVariety === "all" || p.variety === activeVariety;
+          const txtMatch =
+            !searchTerm ||
+            p.name.toLowerCase().includes(searchTerm) ||
+            p.description.toLowerCase().includes(searchTerm);
+          return catMatch && varMatch && txtMatch;
+        });
+
+        if (sortMode === "price-asc") filtered.sort((a, b) => a.price - b.price);
+        else if (sortMode === "price-desc") filtered.sort((a, b) => b.price - a.price);
+        else if (sortMode === "rating") filtered.sort((a, b) => b.rating - a.rating);
+        else filtered.sort((a, b) => (b.mostSold ? 1 : 0) - (a.mostSold ? 1 : 0));
+
+        countEl.textContent = `Showing ${filtered.length} fresh seafood ${filtered.length === 1 ? "item" : "items"}`;
+
+        if (!filtered.length) {
+          gridWrap.innerHTML = `<div class="col-12"><div class="surface-card p-5 text-center">No seafood matched your filter. <button type="button" class="btn-primary-brand ms-2 py-2 px-3" id="resetShopFilters">Reset Filters</button></div></div>`;
+          const resetBtn = document.getElementById("resetShopFilters");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              activeCategory = "all";
+              activeVariety = "all";
+              searchTerm = "";
+              searchInput.value = "";
+              renderPills();
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        gridWrap.innerHTML = filtered.map((p) => window.OceanFreshUI.buildProductCardHtml(p, "reveal-stagger")).join("");
+        window.OceanFreshUI.refreshScrollReveals();
+        window.OceanFreshUI.bind3DTilt();
+      }
+
+      pillsWrap.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-cat]");
+        if (!pill) return;
+        activeCategory = pill.dataset.cat;
+        activeVariety = "all";
+        renderPills();
+        renderProducts();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        renderProducts();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        sortMode = e.target.value;
+        renderProducts();
+      });
+
+      renderPills();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
